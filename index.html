@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Independent preparation platform for Tripura TET Paper I with free demonstration mock tests." />
+  <title>Tripura TET Mocktest — Paper I Preparation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-view="home">
+        <span class="brand-badge">TTET</span>
+        <span class="brand-text">Tripura TET Mocktest</span>
+      </a>
+
+      <button
+        id="menuToggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-view="home">Home</a>
+        <a href="#test" class="nav-link" data-view="test">Mock Test</a>
+        <a href="#about" class="nav-link" data-view="about">About</a>
+        <a href="#contact" class="nav-link" data-view="contact">Contact</a>
+        <a href="#privacy" class="nav-link" data-view="privacy">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active" aria-labelledby="hero-title">
+      <div class="hero">
+        <span class="eyebrow">Independent Preparation Platform • Paper I</span>
+        <h1 id="hero-title">Practice Smart for Tripura TET Paper I</h1>
+        <p class="hero-subtitle">
+          Attempt original demonstration questions across Child Development &amp; Pedagogy, Bengali, English, Mathematics, and Environmental Studies—no login required.
+        </p>
+
+        <div class="search-wrapper">
+          <label for="searchInput" class="sr-only">Search subjects or topics</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search subjects (e.g., Pedagogy, Bengali, Math, EVS)..."
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="search-clear hidden" type="button" aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="startFullTestBtn">
+            Start 20-Question Mock Test
+          </button>
+        </div>
+      </div>
+
+      <div class="notice-banner" role="note">
+        <strong>Disclaimer:</strong> All questions on this website are <strong>original demonstration questions</strong> created solely for practice. They are <strong>not</strong> official TRBT (Teachers' Recruitment Board, Tripura) questions.
+      </div>
+
+      <section class="categories-section" aria-labelledby="categories-heading">
+        <div class="section-header">
+          <h2 id="categories-heading">Subject Categories</h2>
+          <p id="searchStatus" class="muted">6 categories available</p>
+        </div>
+
+        <div id="categoriesGrid" class="categories-grid">
+          <!-- Cards populated dynamically by app.js -->
+        </div>
+      </section>
+    </section>
+
+    <!-- MOCK TEST VIEW -->
+    <section id="view-test" class="view" aria-labelledby="test-title">
+      <div class="test-header-card">
+        <div>
+          <span class="demo-tag">Demonstration Questions • Not Official TRBT</span>
+          <h2 id="test-title">Paper I Mock Test</h2>
+          <p id="testSubtitle" class="muted">20 original questions • 20 minutes</p>
+        </div>
+        <div class="timer-box" aria-live="polite">
+          <span class="timer-label">Time Left</span>
+          <span id="timerDisplay" class="timer-value">20:00</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrap" aria-label="Test progress">
+        <div class="progress-meta">
+          <span id="progressText">Question 1 of 20</span>
+          <span id="answeredCountText">0 / 20 answered</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <article class="question-card" id="questionCard">
+        <div class="question-meta">
+          <span id="questionCategoryBadge" class="badge">Subject</span>
+          <span id="questionNumberLabel" class="muted">Q1</span>
+        </div>
+
+        <h3 id="questionText" class="question-text">Loading question...</h3>
+
+        <div id="optionsContainer" class="options-list" role="radiogroup" aria-labelledby="questionText">
+          <!-- Options injected by app.js -->
+        </div>
+
+        <div class="question-controls">
+          <button type="button" id="prevBtn" class="btn btn-secondary">Previous</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">Next</button>
+          <button type="button" id="submitTestBtn" class="btn btn-success">Submit Test</button>
+        </div>
+      </article>
+
+      <!-- Question Palette -->
+      <div class="palette-card">
+        <div class="palette-header">
+          <h3>Question Navigation</h3>
+          <div class="legend">
+            <span class="legend-item"><span class="dot current"></span>Current</span>
+            <span class="legend-item"><span class="dot answered"></span>Answered</span>
+            <span class="legend-item"><span class="dot unanswered"></span>Unanswered</span>
+          </div>
+        </div>
+        <div id="questionPalette" class="palette-grid">
+          <!-- Palette buttons injected by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="view-results" class="view" aria-labelledby="results-title">
+      <div class="results-summary-card">
+        <span class="demo-tag">Demonstration Test Result</span>
+        <h2 id="results-title">Your Performance Summary</h2>
+        <div class="score-grid">
+          <div class="score-stat primary">
+            <span class="stat-value" id="scoreValue">0 / 20</span>
+            <span class="stat-label">Total Score</span>
+          </div>
+          <div class="score-stat">
+            <span class="stat-value" id="percentageValue">0%</span>
+            <span class="stat-label">Percentage</span>
+          </div>
+          <div class="score-stat correct">
+            <span class="stat-value" id="correctCountValue">0</span>
+            <span class="stat-label">Correct</span>
+          </div>
+          <div class="score-stat wrong">
+            <span class="stat-value" id="wrongCountValue">0</span>
+            <span class="stat-label">Wrong / Skipped</span>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" id="retakeTestBtn" class="btn btn-primary">Retake Test</button>
+          <button type="button" id="backHomeBtn" class="btn btn-secondary">Back to Home</button>
+        </div>
+      </div>
+
+      <div class="review-header">
+        <h3>Answer Key &amp; Explanations</h3>
+        <p class="muted">Review every question with the correct answer and explanation.</p>
+      </div>
+
+      <div id="reviewContainer" class="review-list">
+        <!-- Review cards injected by app.js -->
+      </div>
+    </section>
+
+    <!-- ABOUT VIEW -->
+    <section id="view-about" class="view" aria-labelledby="about-title">
+      <div class="content-card">
+        <h2 id="about-title">About Tripura TET Mocktest</h2>
+        <p>
+          <strong>Tripura TET Mocktest</strong> is an independent, mobile-first practice platform designed to help aspiring primary school teachers prepare for <strong>Tripura TET Paper I</strong>.
+        </p>
+        <h3>Key Features</h3>
+        <ul>
+          <li><strong>No Registration Required:</strong> Start practicing immediately with no login, account, or fees.</li>
+          <li><strong>Paper I Subject Coverage:</strong> Practice across Child Development &amp; Pedagogy, Bengali, English, Mathematics, and Environmental Studies.</li>
+          <li><strong>Instant Results &amp; Explanations:</strong> View your score, correct answers, and concise explanations immediately after submitting a test.</li>
+          <li><strong>Original Demonstration Questions:</strong> Every question is independently written for practice and clearly labeled as a demonstration question, not an official TRBT question.</li>
+        </ul>
+        <p class="muted">
+          Note: This platform is not affiliated with, endorsed by, or connected to the Teachers' Recruitment Board, Tripura (TRBT) or any government authority.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT VIEW -->
+    <section id="view-contact" class="view" aria-labelledby="contact-title">
+      <div class="content-card">
+        <h2 id="contact-title">Contact</h2>
+        <p>
+          Have feedback, found a typo in a demonstration question, or want to suggest a topic for Tripura TET Paper I practice? You can reach out via email.
+        </p>
+        <div class="contact-box">
+          <p><strong>Email:</strong> <code>contact@tripuratetmocktest.example</code></p>
+          <p class="muted">Replace this placeholder email with your real contact address before publishing.</p>
+        </div>
+        <p>
+          Because this website has no backend or database, there is no contact form that stores or transmits your personal information.
+        </p>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY VIEW -->
+    <section id="view-privacy" class="view" aria-labelledby="privacy-title">
+      <div class="content-card">
+        <h2 id="privacy-title">Privacy Policy</h2>
+        <p><strong>Effective Date:</strong> 2026</p>
+        <p>
+          Tripura TET Mocktest is built with a privacy-first approach. We respect your privacy and keep this platform completely static and client-side.
+        </p>
+        <h3>1. No Personal Information Collected</h3>
+        <p>
+          We do not collect, store, process, or share any personal information such as your name, email address, phone number, or location.
+        </p>
+        <h3>2. No Login, Database, or Paid APIs</h3>
+        <p>
+          This website operates entirely inside your web browser using HTML, CSS, and vanilla JavaScript. Your selected answers and scores exist only in temporary browser memory and are cleared whenever you reload or close the tab.
+        </p>
+        <h3>3. Cookies &amp; Tracking</h3>
+        <p>
+          This version does not set tracking cookies or use third-party analytics scripts.
+        </p>
+        <h3>4. Educational Disclaimer</h3>
+        <p>
+          All questions provided on this website are original demonstration questions for educational practice only and are not official TRBT examination papers.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Tripura TET Mocktest • Independent Preparation Platform</p>
+      <p class="muted">Demonstration questions only — Not affiliated with TRBT.</p>
+    </div>
+  </footer>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <h3 id="modalTitle">Submit Mock Test?</h3>
+      <p id="modalMessage">Are you sure you want to submit your test and view your results?</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelSubmitBtn" class="btn btn-secondary">Continue Test</button>
+        <button type="button" id="confirmSubmitBtn" class="btn btn-success">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
